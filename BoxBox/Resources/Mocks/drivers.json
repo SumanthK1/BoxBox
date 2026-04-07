@@ -1,0 +1,14 @@
+[
+  {
+    "id": "max_verstappen",
+    "name": "Max Verstappen",
+    "code": "VER",
+    "team": "Red Bull Racing"
+  },
+  {
+    "id": "lando_norris",
+    "name": "Lando Norris",
+    "code": "NOR",
+    "team": "McLaren"
+  }
+]

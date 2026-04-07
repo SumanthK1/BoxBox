@@ -1,0 +1,25 @@
+{
+  "session": {
+    "id": "sample-live-session",
+    "status": "live",
+    "lap": 18
+  },
+  "events": [
+    {
+      "id": "sample-feed-001",
+      "type": "green_flag",
+      "lap": 18,
+      "timestampUtc": "2030-05-05T19:14:11Z",
+      "title": "Sample green-flag update",
+      "subtitle": "Displayed when live race-control data is unavailable"
+    },
+    {
+      "id": "sample-feed-002",
+      "type": "safety_car",
+      "lap": 17,
+      "timestampUtc": "2030-05-05T19:12:11Z",
+      "title": "Sample control message",
+      "subtitle": "OpenF1 fallback content for offline or rate-limited sessions"
+    }
+  ]
+}

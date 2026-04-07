@@ -1,0 +1,25 @@
+{
+  "sessionId": "sample-live-session",
+  "drivers": [
+    {
+      "driverId": "sample-driver-one",
+      "driverCode": "S1",
+      "position": 1,
+      "currentCompound": "MEDIUM",
+      "stints": [
+        { "compound": "SOFT", "lapStart": 1, "lapEnd": 8 },
+        { "compound": "MEDIUM", "lapStart": 9, "lapEnd": 18 }
+      ]
+    },
+    {
+      "driverId": "sample-driver-two",
+      "driverCode": "S2",
+      "position": 2,
+      "currentCompound": "HARD",
+      "stints": [
+        { "compound": "MEDIUM", "lapStart": 1, "lapEnd": 10 },
+        { "compound": "HARD", "lapStart": 11, "lapEnd": 18 }
+      ]
+    }
+  ]
+}

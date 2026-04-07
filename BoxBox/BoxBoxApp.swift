@@ -11,7 +11,7 @@ import SwiftUI
 struct BoxBoxApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppShellView()
         }
     }
 }

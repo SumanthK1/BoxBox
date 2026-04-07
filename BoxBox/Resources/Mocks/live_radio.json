@@ -1,0 +1,24 @@
+{
+  "clips": [
+    {
+      "id": "sample-radio-001",
+      "driverId": "sample-driver-one",
+      "driverCode": "S1",
+      "lap": 15,
+      "timestampUtc": "2030-05-05T19:02:01Z",
+      "title": "Sample radio balance note",
+      "audioUrl": "sample-radio.wav",
+      "transcript": "Sample team-radio transcript shown when provider audio metadata is unavailable."
+    },
+    {
+      "id": "sample-radio-002",
+      "driverId": "sample-driver-two",
+      "driverCode": "S2",
+      "lap": 17,
+      "timestampUtc": "2030-05-05T19:05:44Z",
+      "title": "Sample radio strategy call",
+      "audioUrl": "sample-radio.wav",
+      "transcript": "Sample fallback radio helps keep the UI stable during offline or rate-limited testing."
+    }
+  ]
+}

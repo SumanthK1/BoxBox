@@ -1,0 +1,25 @@
+{
+  "fastestStop": {
+    "driverCode": "S1",
+    "lap": 16,
+    "durationSeconds": 2.31
+  },
+  "stops": [
+    {
+      "driverId": "sample-driver-one",
+      "driverCode": "S1",
+      "lap": 16,
+      "durationSeconds": 2.31,
+      "fromCompound": "SOFT",
+      "toCompound": "MEDIUM"
+    },
+    {
+      "driverId": "sample-driver-two",
+      "driverCode": "S2",
+      "lap": 12,
+      "durationSeconds": 2.54,
+      "fromCompound": "MEDIUM",
+      "toCompound": "HARD"
+    }
+  ]
+}

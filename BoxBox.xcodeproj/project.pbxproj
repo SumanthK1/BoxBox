@@ -27,6 +27,7 @@
 		DAEDD96B2F7F87CF0050A133 /* BoxBox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BoxBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DAEDD9782F7F87D10050A133 /* BoxBoxTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BoxBoxTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DAEDD9822F7F87D10050A133 /* BoxBoxUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BoxBoxUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DAEDD9952F7F888C0050A133 /* BOXBOX_PRODUCT_SPEC.md */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BOXBOX_PRODUCT_SPEC.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +76,7 @@
 		DAEDD9622F7F87CF0050A133 = {
 			isa = PBXGroup;
 			children = (
+				DAEDD9952F7F888C0050A133 /* BOXBOX_PRODUCT_SPEC.md */,
 				DAEDD96D2F7F87CF0050A133 /* BoxBox */,
 				DAEDD97B2F7F87D10050A133 /* BoxBoxTests */,
 				DAEDD9852F7F87D10050A133 /* BoxBoxUITests */,

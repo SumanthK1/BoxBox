@@ -1,0 +1,29 @@
+{
+  "driver": {
+    "id": "lando_norris",
+    "name": "Lando Norris",
+    "team": "McLaren",
+    "points": 78,
+    "standing": 1,
+    "teammate": "Oscar Piastri"
+  },
+  "recentRaceResults": [
+    { "grandPrix": "Australia", "position": 2, "points": 18, "status": "Finished" },
+    { "grandPrix": "China", "position": 1, "points": 25, "status": "Finished" },
+    { "grandPrix": "Japan", "position": 1, "points": 25, "status": "Finished" },
+    { "grandPrix": "Bahrain", "position": 4, "points": 12, "status": "Finished" },
+    { "grandPrix": "Saudi Arabia", "position": 3, "points": 15, "status": "Finished" }
+  ],
+  "recentQualifyingResults": [
+    { "grandPrix": "Australia", "position": 3, "session": "Q3" },
+    { "grandPrix": "China", "position": 2, "session": "Q3" },
+    { "grandPrix": "Japan", "position": 1, "session": "Q3" },
+    { "grandPrix": "Bahrain", "position": 6, "session": "Q3" },
+    { "grandPrix": "Saudi Arabia", "position": 4, "session": "Q3" }
+  ],
+  "insights": {
+    "avgRaceFinishLast5": 2.2,
+    "avgQualiLast5": 3.2,
+    "avgPositionsGained": 1.8
+  }
+}

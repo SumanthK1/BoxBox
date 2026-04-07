@@ -1,0 +1,194 @@
+{
+  "circuit": {
+    "id": "suzuka",
+    "name": "Suzuka Circuit",
+    "location": "Suzuka, Japan",
+    "lapLengthKm": 5.807,
+    "raceLaps": 53,
+    "raceDistanceKm": 307.471,
+    "drsZones": 1,
+    "trackMapAssetName": "track-suzuka-placeholder"
+  },
+  "corners": [
+    {
+      "id": "suzuka-t1",
+      "number": 1,
+      "name": "Turn 1",
+      "x": 0.73,
+      "y": 0.21,
+      "type": "high-speed",
+      "description": "Fast sweeping opener that rewards commitment and a tidy car balance.",
+      "overtakeRating": 2
+    },
+    {
+      "id": "suzuka-t2",
+      "number": 2,
+      "name": "Turn 2",
+      "x": 0.78,
+      "y": 0.28,
+      "type": "technical",
+      "description": "The second phase tightens up and punishes early throttle application.",
+      "overtakeRating": 1
+    },
+    {
+      "id": "suzuka-t3",
+      "number": 3,
+      "name": "Turn 3",
+      "x": 0.74,
+      "y": 0.36,
+      "type": "technical",
+      "description": "The first of the esses asks for quick direction change and precise front-end placement.",
+      "overtakeRating": 1
+    },
+    {
+      "id": "suzuka-t4",
+      "number": 4,
+      "name": "Turn 4",
+      "x": 0.68,
+      "y": 0.43,
+      "type": "technical",
+      "description": "Rhythm matters here because every compromise bleeds into the rest of the sequence.",
+      "overtakeRating": 1
+    },
+    {
+      "id": "suzuka-t5",
+      "number": 5,
+      "name": "Turn 5",
+      "x": 0.61,
+      "y": 0.47,
+      "type": "technical",
+      "description": "A patient middle phase helps keep the car stable through the flowing change of direction.",
+      "overtakeRating": 1
+    },
+    {
+      "id": "suzuka-t6",
+      "number": 6,
+      "name": "Turn 6",
+      "x": 0.54,
+      "y": 0.52,
+      "type": "technical",
+      "description": "Drivers carry speed here by trusting the front axle and resisting the temptation to over-rotate.",
+      "overtakeRating": 1
+    },
+    {
+      "id": "suzuka-t7",
+      "number": 7,
+      "name": "Dunlop",
+      "x": 0.49,
+      "y": 0.59,
+      "type": "high-speed",
+      "description": "The uphill left rewards momentum and a confident line on entry.",
+      "overtakeRating": 1
+    },
+    {
+      "id": "suzuka-t8",
+      "number": 8,
+      "name": "Degner 1",
+      "x": 0.45,
+      "y": 0.66,
+      "type": "high-speed",
+      "description": "A fast commitment corner where small errors quickly become large penalties.",
+      "overtakeRating": 1
+    },
+    {
+      "id": "suzuka-t9",
+      "number": 9,
+      "name": "Degner 2",
+      "x": 0.37,
+      "y": 0.76,
+      "type": "technical",
+      "description": "The second Degner tightens sharply and punishes an aggressive first apex.",
+      "overtakeRating": 2
+    },
+    {
+      "id": "suzuka-t10",
+      "number": 10,
+      "name": "Bridge Curve",
+      "x": 0.28,
+      "y": 0.71,
+      "type": "medium-speed",
+      "description": "This transition section is about resetting the car cleanly for the heavy braking zone that follows.",
+      "overtakeRating": 1
+    },
+    {
+      "id": "suzuka-t11",
+      "number": 11,
+      "name": "Hairpin",
+      "x": 0.24,
+      "y": 0.58,
+      "type": "braking zone",
+      "description": "Heavy braking and a classic setup point for pressure and alternative lines.",
+      "overtakeRating": 4
+    },
+    {
+      "id": "suzuka-t12",
+      "number": 12,
+      "name": "Turn 12",
+      "x": 0.26,
+      "y": 0.47,
+      "type": "medium-speed",
+      "description": "A tidy exit matters here because the acceleration zone builds all the way to Spoon.",
+      "overtakeRating": 2
+    },
+    {
+      "id": "suzuka-t13",
+      "number": 13,
+      "name": "Spoon 1",
+      "x": 0.33,
+      "y": 0.38,
+      "type": "technical",
+      "description": "The first apex starts the long double-apex challenge where patience is everything.",
+      "overtakeRating": 2
+    },
+    {
+      "id": "suzuka-t14",
+      "number": 14,
+      "name": "Spoon 2",
+      "x": 0.43,
+      "y": 0.31,
+      "type": "high-speed",
+      "description": "Drivers trade minimum speed for the strongest possible run onto the back straight.",
+      "overtakeRating": 3
+    },
+    {
+      "id": "suzuka-t15",
+      "number": 15,
+      "name": "130R",
+      "x": 0.56,
+      "y": 0.29,
+      "type": "high-speed",
+      "description": "One of the iconic flat-out corners where confidence matters as much as grip.",
+      "overtakeRating": 1
+    },
+    {
+      "id": "suzuka-t16",
+      "number": 16,
+      "name": "Turn 16",
+      "x": 0.66,
+      "y": 0.34,
+      "type": "braking zone",
+      "description": "Initial braking for the final chicane opens the door to late-braking feints.",
+      "overtakeRating": 4
+    },
+    {
+      "id": "suzuka-t17",
+      "number": 17,
+      "name": "Turn 17",
+      "x": 0.76,
+      "y": 0.48,
+      "type": "technical",
+      "description": "The second phase of the chicane is all about traction and getting the car straight early.",
+      "overtakeRating": 3
+    },
+    {
+      "id": "suzuka-t18",
+      "number": 18,
+      "name": "Turn 18",
+      "x": 0.69,
+      "y": 0.63,
+      "type": "high-speed",
+      "description": "The final kink leads onto the front straight and rewards a calm, committed exit.",
+      "overtakeRating": 1
+    }
+  ]
+}

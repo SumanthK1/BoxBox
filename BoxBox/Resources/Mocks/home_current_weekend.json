@@ -1,0 +1,43 @@
+{
+  "grandPrix": {
+    "id": "sample-grand-prix",
+    "name": "Sample Grand Prix",
+    "circuitName": "BoxBox Demo Circuit",
+    "country": "Sample",
+    "round": 0
+  },
+  "nextSession": {
+    "id": "sample-grand-prix-practice",
+    "name": "Practice",
+    "startTimeUtc": "2030-05-03T16:00:00Z",
+    "endTimeUtc": "2030-05-03T17:00:00Z",
+    "status": "upcoming",
+    "sessionType": "fp1"
+  },
+  "sessions": [
+    {
+      "id": "sample-grand-prix-practice",
+      "name": "Practice",
+      "startTimeUtc": "2030-05-03T16:00:00Z",
+      "endTimeUtc": "2030-05-03T17:00:00Z",
+      "status": "upcoming",
+      "sessionType": "fp1"
+    },
+    {
+      "id": "sample-grand-prix-qualifying",
+      "name": "Qualifying",
+      "startTimeUtc": "2030-05-04T18:00:00Z",
+      "endTimeUtc": "2030-05-04T19:00:00Z",
+      "status": "upcoming",
+      "sessionType": "qualifying"
+    },
+    {
+      "id": "sample-grand-prix-race",
+      "name": "Race",
+      "startTimeUtc": "2030-05-05T19:00:00Z",
+      "endTimeUtc": "2030-05-05T21:00:00Z",
+      "status": "upcoming",
+      "sessionType": "race"
+    }
+  ]
+}

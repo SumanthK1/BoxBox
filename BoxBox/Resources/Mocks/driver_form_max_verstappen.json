@@ -1,0 +1,29 @@
+{
+  "driver": {
+    "id": "max_verstappen",
+    "name": "Max Verstappen",
+    "team": "Red Bull Racing",
+    "points": 62,
+    "standing": 2,
+    "teammate": "Yuki Tsunoda"
+  },
+  "recentRaceResults": [
+    { "grandPrix": "Australia", "position": 1, "points": 25, "status": "Finished" },
+    { "grandPrix": "China", "position": 2, "points": 18, "status": "Finished" },
+    { "grandPrix": "Japan", "position": 3, "points": 15, "status": "Finished" },
+    { "grandPrix": "Bahrain", "position": 2, "points": 18, "status": "Finished" },
+    { "grandPrix": "Saudi Arabia", "position": 3, "points": 15, "status": "Finished" }
+  ],
+  "recentQualifyingResults": [
+    { "grandPrix": "Australia", "position": 2, "session": "Q3" },
+    { "grandPrix": "China", "position": 1, "session": "Q3" },
+    { "grandPrix": "Japan", "position": 3, "session": "Q3" },
+    { "grandPrix": "Bahrain", "position": 2, "session": "Q3" },
+    { "grandPrix": "Saudi Arabia", "position": 4, "session": "Q3" }
+  ],
+  "insights": {
+    "avgRaceFinishLast5": 2.2,
+    "avgQualiLast5": 2.4,
+    "avgPositionsGained": 0.8
+  }
+}
