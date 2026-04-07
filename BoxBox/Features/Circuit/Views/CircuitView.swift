@@ -3,6 +3,7 @@ import UIKit
 
 struct CircuitView: View {
     @StateObject private var viewModel: CircuitViewModel
+    @State private var circuitPageHeight: CGFloat = 0
 
     init(service: CircuitServicing) {
         _viewModel = StateObject(wrappedValue: CircuitViewModel(service: service))
@@ -40,16 +41,79 @@ struct CircuitView: View {
                 Task { await viewModel.load() }
             }
         case .loaded(let data):
-            headerCard(for: data.circuit)
-            trackMapCard(for: data.circuit)
-            cornerListSection(corners: data.corners)
+            browseSection(circuits: data.circuits)
+            if let selectedCircuit = viewModel.selectedCircuit {
+                cornerListSection(for: selectedCircuit)
+            }
         }
     }
 
-    private func headerCard(for circuit: CircuitInfo) -> some View {
-        BoxBoxCard {
-            VStack(alignment: .leading, spacing: 18) {
-                SectionHeader(circuit.name, eyebrow: "Track Guide", subtitle: circuit.location)
+    private func browseSection(circuits: [CircuitScreenData]) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SectionHeader(
+                "Browse Tracks",
+                subtitle: "Opens on the current or upcoming Grand Prix, then lets you swipe through the full circuit library"
+            )
+
+            TabView(
+                selection: Binding(
+                    get: {
+                        if viewModel.selectedCircuitID.isEmpty {
+                            return circuits.first?.circuit.id ?? ""
+                        }
+
+                        return viewModel.selectedCircuitID
+                    },
+                    set: { viewModel.selectCircuit(id: $0) }
+                )
+            ) {
+                ForEach(circuits, id: \.circuit.id) { circuitData in
+                    circuitPage(for: circuitData)
+                        .tag(circuitData.circuit.id)
+                        .padding(.horizontal, 2)
+                        .background(
+                            GeometryReader { geometry in
+                                Color.clear.preference(
+                                    key: CircuitPageHeightPreferenceKey.self,
+                                    value: [circuitData.circuit.id: geometry.size.height]
+                                )
+                            }
+                        )
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .frame(height: max(circuitPageHeight, 460))
+            .onPreferenceChange(CircuitPageHeightPreferenceKey.self) { heights in
+                let selectedID = viewModel.selectedCircuitID.isEmpty ? circuits.first?.circuit.id : viewModel.selectedCircuitID
+                if let selectedID, let height = heights[selectedID] {
+                    circuitPageHeight = height
+                } else if let fallbackHeight = heights.values.max() {
+                    circuitPageHeight = fallbackHeight
+                }
+            }
+
+            pageStatusRow
+        }
+    }
+
+    private func circuitPage(for data: CircuitScreenData) -> some View {
+        let circuit = data.circuit
+
+        return BoxBoxCard {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(alignment: .top, spacing: 12) {
+                    SectionHeader(
+                        circuit.name,
+                        eyebrow: "Track Guide",
+                        subtitle: circuit.location
+                    )
+
+                    Spacer(minLength: 0)
+
+                    if circuit.id == viewModel.selectedCircuit?.circuit.id, viewModel.isShowingDefaultCircuit {
+                        detailChip(title: "Current Weekend", tint: BoxBoxTheme.Colors.success)
+                    }
+                }
 
                 HStack(spacing: 12) {
                     circuitStat(title: "Lap Length", value: circuit.lapLengthText)
@@ -60,6 +124,30 @@ struct CircuitView: View {
                     circuitStat(title: "Distance", value: circuit.raceDistanceText)
                     circuitStat(title: "DRS Zones", value: "\(circuit.drsZones)")
                 }
+
+                ZStack {
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    BoxBoxTheme.Colors.surfaceRaised.opacity(0.95),
+                                    BoxBoxTheme.Colors.background.opacity(0.92)
+                                ],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+
+                    CircuitTrackArtworkView(circuit: circuit)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 18)
+                }
+                .frame(height: 290)
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .stroke(BoxBoxTheme.Colors.border, lineWidth: 1)
+                )
             }
         }
         .background(
@@ -75,41 +163,44 @@ struct CircuitView: View {
         )
     }
 
-    private func trackMapCard(for circuit: CircuitInfo) -> some View {
-        BoxBoxCard {
-            SectionHeader("Track Map", subtitle: "Circuit layout shown as a static reference image")
-            ZStack {
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                BoxBoxTheme.Colors.surfaceRaised.opacity(0.95),
-                                BoxBoxTheme.Colors.background.opacity(0.92)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+    private var pageStatusRow: some View {
+        HStack(spacing: 10) {
+            Text("Track \(viewModel.selectedIndex + 1) of \(max(viewModel.totalCircuitCount, 1))")
+                .font(BoxBoxTheme.Typography.captionStrong)
+                .foregroundStyle(BoxBoxTheme.Colors.textSecondary)
 
-                CircuitTrackArtworkView(circuit: circuit)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 28)
+            Spacer()
+
+            if viewModel.isShowingDefaultCircuit {
+                detailChip(title: "Showing current / upcoming circuit", tint: BoxBoxTheme.Colors.secondaryAccent)
             }
-            .frame(minHeight: 260)
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .stroke(BoxBoxTheme.Colors.border, lineWidth: 1)
-            )
         }
     }
 
-    private func cornerListSection(corners: [CircuitCorner]) -> some View {
+    @ViewBuilder
+    private func cornerListSection(for data: CircuitScreenData) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            SectionHeader("Corner Guide", subtitle: "Every turn in order, with braking and overtaking context")
+            SectionHeader(
+                "Corner Guide",
+                subtitle: "\(data.circuit.name) corner-by-corner notes, ordered from Turn 1 onward"
+            )
 
-            ForEach(corners.sorted(by: { $0.number < $1.number })) { corner in
-                cornerRow(for: corner)
+            if data.corners.isEmpty {
+                BoxBoxCard {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Corner guide coming soon")
+                            .font(BoxBoxTheme.Typography.sectionTitle)
+                            .foregroundStyle(BoxBoxTheme.Colors.textPrimary)
+
+                        Text("This circuit is available for browsing now, and detailed turn-by-turn notes will be added as the guide catalog expands.")
+                            .font(BoxBoxTheme.Typography.subheadline)
+                            .foregroundStyle(BoxBoxTheme.Colors.textSecondary)
+                    }
+                }
+            } else {
+                ForEach(data.corners.sorted(by: { $0.number < $1.number })) { corner in
+                    cornerRow(for: corner)
+                }
             }
         }
     }
@@ -191,6 +282,14 @@ private struct CircuitTrackArtworkView: View {
             .scaledToFit()
             .frame(maxWidth: .infinity)
             .accessibilityHidden(true)
+    }
+}
+
+private struct CircuitPageHeightPreferenceKey: PreferenceKey {
+    static var defaultValue: [String: CGFloat] = [:]
+
+    static func reduce(value: inout [String: CGFloat], nextValue: () -> [String: CGFloat]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
     }
 }
 

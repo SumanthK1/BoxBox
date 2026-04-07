@@ -5,6 +5,11 @@ struct CircuitScreenData: Decodable {
     let corners: [CircuitCorner]
 }
 
+struct CircuitBrowserData {
+    let circuits: [CircuitScreenData]
+    let defaultCircuitID: String
+}
+
 struct CircuitInfo: Decodable {
     let id: String
     let name: String
