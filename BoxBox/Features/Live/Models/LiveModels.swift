@@ -159,16 +159,6 @@ extension LiveEvent {
     }
 }
 
-extension LiveFeedResponse {
-    var developerNote: String? {
-        let genericEventCount = events.filter { $0.type == "event" }.count
-
-        guard genericEventCount > 0 else { return nil }
-
-        return "Some race-control items are shown as generic events because OpenF1 did not provide a more specific category."
-    }
-}
-
 extension DriverStintRow {
     var totalLapsCovered: Int {
         max(stints.map { $0.lapEnd }.max() ?? 0, 1)
@@ -201,31 +191,9 @@ extension PitStop {
     }
 }
 
-extension LiveTiresResponse {
-    var developerNote: String? {
-        if drivers.contains(where: { $0.currentCompound == .unknown }) {
-            return "Some tire compounds are placeholders because upstream stint data is incomplete for this session."
-        }
-
-        if drivers.contains(where: \.usesDerivedDriverMetadata) {
-            return "Driver labels are partially derived because OpenF1 driver metadata was incomplete for this session."
-        }
-
-        return nil
-    }
-}
-
-extension LivePitStopsResponse {
-    var developerNote: String? {
-        guard stops.contains(where: { $0.fromCompound == .unknown || $0.toCompound == .unknown }) else {
-            return nil
-        }
-
-        return "Pit-stop compound changes include placeholders when OpenF1 does not expose complete tyre history."
-    }
-}
-
 extension RadioClip {
+    private static let unavailableTranscriptPlaceholder = "Transcript unavailable from OpenF1 team radio."
+
     var timestampText: String {
         timestampUTC.formatted(date: .omitted, time: .shortened)
     }
@@ -237,18 +205,16 @@ extension RadioClip {
     var hasPlayableAudio: Bool {
         !audioURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
-}
 
-extension LiveRadioResponse {
-    var developerNote: String? {
-        if clips.contains(where: { !$0.hasPlayableAudio }) {
-            return "Some team-radio clips are metadata-only because OpenF1 did not provide an audio URL."
+    var displayTranscript: String? {
+        let trimmed = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard
+            !trimmed.isEmpty,
+            trimmed.caseInsensitiveCompare(Self.unavailableTranscriptPlaceholder) != .orderedSame
+        else {
+            return nil
         }
 
-        if clips.contains(where: { $0.lap == 0 }) {
-            return "Some team-radio clips are missing lap context, so BoxBox shows them without a lap badge."
-        }
-
-        return nil
+        return trimmed
     }
 }

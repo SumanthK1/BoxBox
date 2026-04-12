@@ -73,13 +73,13 @@ final class LiveViewModel: ObservableObject {
     var selectedSegmentNotice: String? {
         switch selectedSegment {
         case .feed:
-            return combinedNotice(feedNotice, responseNotice: loadedFeedResponse?.developerNote)
+            return feedNotice
         case .tires:
-            return combinedNotice(tiresNotice, responseNotice: loadedTiresResponse?.developerNote)
+            return tiresNotice
         case .pitStops:
-            return combinedNotice(pitStopsNotice, responseNotice: loadedPitStopsResponse?.developerNote)
+            return pitStopsNotice
         case .radio:
-            return combinedNotice(radioNotice, responseNotice: loadedRadioResponse?.developerNote)
+            return radioNotice
         }
     }
 
@@ -181,19 +181,6 @@ final class LiveViewModel: ObservableObject {
 
     private var loadedRadioResponse: LiveRadioResponse? {
         loadedValue(from: radioState)
-    }
-
-    private func combinedNotice(_ transient: String?, responseNotice: String?) -> String? {
-        switch (transient, responseNotice) {
-        case let (.some(transient), .some(responseNotice)):
-            return "\(transient) \(responseNotice)"
-        case let (.some(transient), .none):
-            return transient
-        case let (.none, .some(responseNotice)):
-            return responseNotice
-        case (.none, .none):
-            return nil
-        }
     }
 
     private func failureMessage(for error: Error, segment: LiveSegment) -> String {

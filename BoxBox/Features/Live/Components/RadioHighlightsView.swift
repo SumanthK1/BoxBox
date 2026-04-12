@@ -89,14 +89,10 @@ struct RadioHighlightsView: View {
 
                         waveformPlaceholder(isActive: isActive)
 
-                        Text(clip.transcript)
-                            .font(BoxBoxTheme.Typography.subheadline)
-                            .foregroundStyle(BoxBoxTheme.Colors.textSecondary)
-
-                        if !clip.hasPlayableAudio {
-                            Text("Audio unavailable from the data provider for this clip.")
-                                .font(BoxBoxTheme.Typography.caption)
-                                .foregroundStyle(BoxBoxTheme.Colors.warning)
+                        if let transcript = clip.displayTranscript {
+                            Text(transcript)
+                                .font(BoxBoxTheme.Typography.subheadline)
+                                .foregroundStyle(BoxBoxTheme.Colors.textSecondary)
                         }
                     }
                 }
